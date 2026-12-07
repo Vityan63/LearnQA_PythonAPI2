@@ -1,11 +1,11 @@
 import requests
 
-class TestHeader:
-    def test_api_header(self):
-        url = "https://playground.learnqa.ru/api/homework_header"
+class TestCookie:
+    def test_cookie(self):
+        url = 'https://playground.learnqa.ru/api/homework_cookie'
         response = requests.get(url)
-        print(response.headers)
+        print(response.cookies)
 
-        assert response.status_code == 200, "Wrong response code"
-        assert 'Content-Type' in response.headers, "Нет нужного заголовка"
-        assert response.headers['Content-Type'] == 'application/json', "Неверное значение заголовка"
+        assert response.status_code == 200, "Неверный статус-код"
+        assert 'HomeWork' in response.cookies, "Нет такого куки"
+        assert response.cookies['HomeWork'] == "hw_value", "Неверное значение куки"
